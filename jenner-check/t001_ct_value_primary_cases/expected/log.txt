@@ -1,0 +1,189 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname data ".";
+NOTE: Library DATA assigned path=..
+3          data data.Primary_cases_stat;
+4            length vaccination_status_index $20 variant_index $20;
+5            call streaminit(7);
+6            do i=1 to 60;
+7              if mod(i,3)=0 then vaccination_status_index="Fully vaccinated";
+8              else if mod(i,3)=1 then vaccination_status_index="Not vaccinated";
+9              else vaccination_status_index="Booster vaccinated";
+10             if mod(i,2)=0 then variant_index="Omicron - BA.1"; else variant_index="Omicron - BA.2";
+11             ct_value_index = round(16 + 20*rand('uniform'),0.1);
+12             output;
+13           end;
+14           drop i;
+15         run;
+NOTE: DATA DATA.PRIMARY_CASES_STAT
+
+
+NOTE: The data set DATA.PRIMARY_CASES_STAT has 60 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17
+18         *****
+19         * Ct value distribution for primary cases - Histogram�;
+20
+21
+22         proc sort data = data.Primary_cases_stat ;
+23         	by descending vaccination_status_index ;
+24         run;
+NOTE: PROC SORT data=DATA.PRIMARY_CASES_STAT
+
+NOTE: There were 60 observations read from the data set DATA.PRIMARY_CASES_STAT.
+NOTE: The data set DATA.PRIMARY_CASES_STAT has 60 observations and 3 variables.
+NOTE: PROC SORT statement used.
+25
+26         ods excel file="./Ct_value.xlsx" ;
+27         proc means data = data.Primary_cases_stat q1 median q3 mean STD maxdec=2 ;
+28         	class vaccination_status_index variant_index ;
+29         	var ct_value_index ;
+30         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+31         ods excel close ;
+NOTE: ODS EXCEL: wrote workbook to /tmp/work/r_2101d560dbe441b99f3690d6610d198c/Ct_value.xlsx (typed cells from IR).
+32
+33         /*
+34         ods listing gpath = "./" ;
+35         ods graphics / reset=index imagename = "CT_value_PrimaryCase_Density" imagefmt=pdf ;
+36         ods graphics on / attrpriority=none border=off ;
+37         proc sgplot data = data.Primary_cases_stat ;
+38         		styleattrs
+39         				datacontrastcolors = (red blue )
+40         				datasymbols=(diamondfilled squarefilled)
+41         				datalinepatterns=( solid longdash )
+42         				datacolors=(red blue )
+43         				;
+44         	density	ct_value_index / type=kernel
+45         						group=variant_index
+46         						;
+47         	xaxis
+48         		values = (14 to 42 by 2 )
+49         		label = "Ct Value" ;
+50         		;
+51         	yaxis label = "Density (%)" ;
+52
+53         	keylegend / Title="Variant"  position=topright location=inside across=1 noborder opaque;
+54
+55         run;
+56
+57
+58         ods listing gpath = "./" ;
+59         ods graphics / reset=index imagename = "CT_value_PrimaryCase_Density" imagefmt=pdf ;
+60         ods graphics on / attrpriority=none border=off ;
+61         proc sgplot data = data.Primary_cases_stat ;
+62         	by descending vaccination_status_index ;
+63         		styleattrs
+64         				datacontrastcolors = (red blue )
+65         				datasymbols=(diamondfilled squarefilled)
+66         				datalinepatterns=( solid longdash )
+67         				datacolors=(red blue )
+68         				;
+69         	density	ct_value_index / type=kernel
+70         						group=variant_index
+71         						;
+72         	xaxis
+73         		values = (14 to 42 by 2 )
+74         		label = "Ct Value" ;
+75         		;
+76         	yaxis label = "Density (%)" ;
+77
+78         	keylegend / Title="Variant"  position=topright location=inside across=1 noborder opaque;
+79
+80         run;
+81         */
+82
+83
+84         ods listing gpath = "./" ;
+85         ods graphics / reset=index imagename = "CT_value_PrimaryCase_Density_FULLvaccinated" imagefmt=pdf ;
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=PDF).
+86         ods graphics on / attrpriority=none border=off ;
+NOTE: ODS Graphics is ON (format=PDF).
+87         proc sgplot data = data.Primary_cases_stat ;
+88         	where vaccination_status_index = "Fully vaccinated";
+89         		styleattrs
+90         				datacontrastcolors = (red blue )
+91         				datasymbols=(diamondfilled squarefilled)
+92         				datalinepatterns=( solid longdash )
+93         				datacolors=(red blue )
+94         				;
+95         	density	ct_value_index / type=kernel
+96         						group=variant_index
+97         						;
+98         	xaxis
+99         		values = (14 to 42 by 2 )
+100        		label = "Ct Value" ;
+101        		;
+102        	yaxis label = "Density (%)" ;
+103
+104        	keylegend / Title="Variant"  position=topright location=inside across=1 noborder opaque;
+105
+106        run;
+NOTE: PROC SGPLOT data=DATA.PRIMARY_CASES_STAT
+
+NOTE: Listing image output written to /tmp/work/r_2101d560dbe441b99f3690d6610d198c/CT_value_PrimaryCase_Density_FULLvaccinated.pdf.
+107
+108        ods listing gpath = "./" ;
+109        ods graphics / reset=index imagename = "CT_value_PrimaryCase_Density_Unvaccinated" imagefmt=pdf ;
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=PDF).
+110        ods graphics on / attrpriority=none border=off ;
+NOTE: ODS Graphics is ON (format=PDF).
+111        proc sgplot data = data.Primary_cases_stat ;
+112        	where vaccination_status_index = "Not vaccinated";
+113        		styleattrs
+114        				datacontrastcolors = (red blue )
+115        				datasymbols=(diamondfilled squarefilled)
+116        				datalinepatterns=( solid longdash )
+117        				datacolors=(red blue )
+118        				;
+119        	density	ct_value_index / type=kernel
+120        						group=variant_index
+121        						;
+122        	xaxis
+123        		values = (14 to 42 by 2 )
+124        		label = "Ct Value" ;
+125        		;
+126        	yaxis label = "Density (%)" ;
+127
+128        	keylegend / Title="Variant"  position=topright location=inside across=1 noborder opaque;
+129
+130        run;
+NOTE: PROC SGPLOT data=DATA.PRIMARY_CASES_STAT
+
+NOTE: Listing image output written to /tmp/work/r_2101d560dbe441b99f3690d6610d198c/CT_value_PrimaryCase_Density_Unvaccinated.pdf.
+131
+132        ods listing gpath = "./" ;
+133        ods graphics / reset=index imagename = "CT_value_PrimaryCase_Density_booster" imagefmt=pdf ;
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=PDF).
+134        ods graphics on / attrpriority=none border=off ;
+NOTE: ODS Graphics is ON (format=PDF).
+135        proc sgplot data = data.Primary_cases_stat ;
+136        	where vaccination_status_index = "Booster vaccinated";
+137        		styleattrs
+138        				datacontrastcolors = (red blue )
+139        				datasymbols=(diamondfilled squarefilled)
+140        				datalinepatterns=( solid longdash )
+141        				datacolors=(red blue )
+142        				;
+143        	density	ct_value_index / type=kernel
+144        						group=variant_index
+145        						;
+146        	xaxis
+147        		values = (14 to 42 by 2 )
+148        		label = "Ct Value" ;
+149        		;
+150        	yaxis label = "Density (%)" ;
+151
+152        	keylegend / Title="Variant"  position=topright location=inside across=1 noborder opaque;
+153
+154        run;
+NOTE: PROC SGPLOT data=DATA.PRIMARY_CASES_STAT
+
+NOTE: Listing image output written to /tmp/work/r_2101d560dbe441b99f3690d6610d198c/CT_value_PrimaryCase_Density_booster.pdf.

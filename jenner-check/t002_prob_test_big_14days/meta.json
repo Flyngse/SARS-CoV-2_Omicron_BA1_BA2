@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_prob_test_big_14days",
+  "source_file": "Analysis_Revision1/Prob Test_BIG_14Days.sas",
+  "source_blob_sha": "d8930b25556f9271e58c8356dec288ed342e34e2",
+  "source_commit": "1567805775ba7df672fa05407dc632e6c8b20a64",
+  "notes": "Daily test-positivity GEE (PROC GENMOD, repeated subject=house_number) by variant plus SGPLOT; mock Analysis_daily_BIG; output paths pointed at the current folder"
+}

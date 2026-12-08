@@ -1,0 +1,37 @@
+                                                   The Jenner System               15:44 Tuesday, December 8, 2026     1
+
+                                                  The MEANS Procedure
+
+                                          Analysis Variable : ct_value_index
+
+                                                      N
+    vaccination_status_index  variant_index         Obs  Lower Quartile        Median  Upper Quartile          Mean
+    ---------------------------------------------------------------------------------------------------------------
+    Booster vaccinated        Omicron - BA.1         10           20.70         26.00           29.70         25.96
+
+                              Omicron - BA.2         10           20.00         22.75           24.00         23.37
+
+    Fully vaccinated          Omicron - BA.1         10           25.10         34.50           34.70         30.13
+
+                              Omicron - BA.2         10           18.70         24.25           29.90         25.10
+
+    Not vaccinated            Omicron - BA.1         10           21.50         25.15           29.90         25.14
+
+                              Omicron - BA.2         10           18.50         28.10           32.50         26.38
+    ---------------------------------------------------------------------------------------------------------------
+
+                              vaccination_status_index  variant_index              Std Dev
+                              ------------------------------------------------------------
+                              Booster vaccinated        Omicron - BA.1                6.32
+
+                                                        Omicron - BA.2                4.17
+
+                              Fully vaccinated          Omicron - BA.1                6.89
+
+                                                        Omicron - BA.2                6.27
+
+                              Not vaccinated            Omicron - BA.1                5.74
+
+                                                        Omicron - BA.2                6.81
+                              ------------------------------------------------------------
+

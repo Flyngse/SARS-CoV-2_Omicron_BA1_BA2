@@ -1,0 +1,140 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname data ".";
+NOTE: Library DATA assigned path=..
+3          data data.Positive_PCR_Tests_4;
+4            length variant $20;
+5            do d=0 to 29;
+6              PrDate = '01dec2021'd + d*3;
+7              variant = ifc(d<15,"Omicron - BA.1","Omicron - BA.2");
+8              WGS_genome = (mod(d,3)>0);
+9              output;
+10           end;
+11           format PrDate date9.;
+12           drop d;
+13         run;
+NOTE: DATA DATA.POSITIVE_PCR_TESTS_4
+
+
+NOTE: The data set DATA.POSITIVE_PCR_TESTS_4 has 30 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+14         data data.miba_final_1;
+15           length casedef $6;
+16           do d=0 to 19;
+17             PrDate = '01dec2021'd + d*4;
+18             casedef = ifc(mod(d,2)=0,"SARSG","SARS2");
+19             test_pos = 1 + mod(d,3);
+20             output;
+21           end;
+22           format PrDate date9.;
+23           drop d;
+24         run;
+NOTE: DATA DATA.MIBA_FINAL_1
+
+
+NOTE: The data set DATA.MIBA_FINAL_1 has 20 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26
+27
+28
+29
+30         data data.stats_overall  ;
+31         	set data.Positive_PCR_Tests_4 ;
+32         		where '01dec2021'd <= PrDate <= '01MAR2022'd
+33         		;
+34         run;
+NOTE: DATA DATA.STATS_OVERALL
+
+
+NOTE: There were 30 observations read from the data set DATA.POSITIVE_PCR_TESTS_4.
+      WHERE (PrDate>='01DEC2021'D and PrDate<='01MAR2022'D);
+NOTE: The data set DATA.STATS_OVERALL has 30 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+35         proc sort data=data.stats_overall  ;
+36         	by variant ;
+37         run;
+NOTE: PROC SORT data=DATA.STATS_OVERALL
+
+NOTE: There were 30 observations read from the data set DATA.STATS_OVERALL.
+NOTE: The data set DATA.STATS_OVERALL has 30 observations and 3 variables.
+NOTE: PROC SORT statement used.
+38
+39
+40         ods excel file="./N_variant_overall.xlsx" ;
+41         proc means data = data.stats_overall SUM maxdec=0;
+42         	where WGS_genome = 1 ;
+43         	by variant ;
+44         	class prdate ;
+45         	var WGS_genome ;
+46         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+47         ods excel close ;
+NOTE: ODS EXCEL: wrote workbook to /tmp/work/r_b6b0d1f8918344ae9a6d3fd51b29d025/N_variant_overall.xlsx (typed cells from IR).
+48
+49
+50         proc sql;
+51         	create table Stats_variant
+52
+53         	as select
+54         			PrDate,
+55         			variant,
+56         			count(*) as count
+57
+58         	from data.stats_overall
+59
+60         	where WGS_genome = 1
+61
+62         	group by
+63         			PrDate,
+64         			variant
+65         ;quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.STATS_VARIANT created, with 20 rows and 3 columns.
+NOTE: PROC SQL statement used.
+66
+67
+68
+69         * overall sample stats ;
+70
+71         data Samples_stats ;
+72         	set data.miba_final_1 ;
+73         		where '01dec2021'd <= PrDate <= '01MAR2022'd  ;
+74         run;
+NOTE: DATA WORK.SAMPLES_STATS
+
+
+NOTE: There were 20 observations read from the data set DATA.MIBA_FINAL_1.
+      WHERE (PrDate>='01DEC2021'D and PrDate<='01MAR2022'D);
+NOTE: The data set WORK.SAMPLES_STATS has 20 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+75
+76         ods excel file="./N_tests_overall.xlsx" ;
+77         proc means data = Samples_stats SUM maxdec=0;
+78         	where  casedef = "SARSG";
+79         	class prdate ;
+80         	var test_pos ;
+81         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+82         proc means data = Samples_stats SUM maxdec=0;
+83         	where  casedef = "SARS2";
+84         	class prdate ;
+85         	var test_pos ;
+86         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+87         ods excel close ;
+NOTE: ODS EXCEL: wrote workbook to /tmp/work/r_b6b0d1f8918344ae9a6d3fd51b29d025/N_tests_overall.xlsx (typed cells from IR).
+88
+89

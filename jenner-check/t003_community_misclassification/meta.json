@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_community_misclassification",
+  "source_file": "Analysis_Revision1/Community Misclassification.sas",
+  "source_blob_sha": "33d6e57481105d7da773394a27120fb437693849",
+  "source_commit": "1567805775ba7df672fa05407dc632e6c8b20a64",
+  "notes": "Six GEE models of same-variant probability against municipality count; mock Analysis_daily_Muni; no edits to the analysis"
+}

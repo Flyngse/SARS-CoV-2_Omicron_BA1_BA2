@@ -1,0 +1,24 @@
+options obs=100; /* cap input rows for the captured run */
+libname data ".";
+data data.Positive_PCR_Tests_4;
+  length variant $20;
+  do d=0 to 29;
+    PrDate = '01dec2021'd + d*3;
+    variant = ifc(d<15,"Omicron - BA.1","Omicron - BA.2");
+    WGS_genome = (mod(d,3)>0);
+    output;
+  end;
+  format PrDate date9.;
+  drop d;
+run;
+data data.miba_final_1;
+  length casedef $6;
+  do d=0 to 19;
+    PrDate = '01dec2021'd + d*4;
+    casedef = ifc(mod(d,2)=0,"SARSG","SARS2");
+    test_pos = 1 + mod(d,3);
+    output;
+  end;
+  format PrDate date9.;
+  drop d;
+run;
