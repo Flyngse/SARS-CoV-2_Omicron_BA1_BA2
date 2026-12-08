@@ -1,0 +1,128 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname data ".";
+NOTE: Library DATA assigned path=..
+3          data data.Analysis_daily_BIG;
+4            length variant_index $20;
+5            do v=1 to 2;
+6              variant_index = ifc(v=1,"Omicron - BA.1","Omicron - BA.2");
+7              do house_number=1 to 6;
+8                do time_from_index=0 to 6;
+9                  ever_test_pos_100 = 100*(mod(house_number*3 + time_from_index*v + v, 4) < 1 + (time_from_index>1));
+10                 output;
+11               end;
+12             end;
+13           end;
+14           drop v;
+15         run;
+NOTE: DATA DATA.ANALYSIS_DAILY_BIG
+
+
+NOTE: The data set DATA.ANALYSIS_DAILY_BIG has 84 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17
+18
+19
+20         proc sort data = data.Analysis_daily_BIG ;
+21         	by variant_index ;
+22         run;
+NOTE: PROC SORT data=DATA.ANALYSIS_DAILY_BIG
+
+NOTE: There were 84 observations read from the data set DATA.ANALYSIS_DAILY_BIG.
+NOTE: The data set DATA.ANALYSIS_DAILY_BIG has 84 observations and 4 variables.
+NOTE: PROC SORT statement used.
+23
+24         ods output GeeemppEst = parms ;
+25         proc genmod data = data.Analysis_daily_BIG plots=none ;
+26         	*where PrDate_index <= '05JAN2022'd ;
+27         	by variant_index ;
+28         	class
+29         			house_number
+30         			time_from_index
+31         			/ param=glm;
+32         	model	ever_test_pos_100 = time_from_index   / noint ;
+33         	repeated subject=house_number / type=ind ;
+34         run;quit;
+NOTE: PROC GENMOD data=DATA.ANALYSIS_DAILY_BIG
+
+NOTE: Algorithm converged.
+NOTE: PROC GENMOD: Emitting ODS OUTPUT datasets (1 destination(s))
+NOTE: Algorithm converged.
+NOTE: PROC GENMOD: Emitting ODS OUTPUT datasets (1 destination(s))
+35
+36         data parms ;
+37         	set parms ;
+38         		Days = Level1+0 ;
+39         		format estimate comma10.0 ;
+40
+41         		format LowerCL comma10.0 ;
+42         		format UpperCL comma10.0 ;
+43
+44         		if variant_index = "Omicron - BA.1" then sort = 2 ;
+45         		if variant_index = "Omicron - BA.2" then sort = 1 ;
+46         		if variant_index = "Delta" then sort = 4 ;
+47         		if variant_index = "Unknown" then sort = 3 ;
+48
+49         run;
+NOTE: DATA WORK.PARMS
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      38:10
+
+NOTE: There were 14 observations read from the data set WORK.PARMS.
+NOTE: The data set WORK.PARMS has 14 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+50
+51         proc sort data = parms ;
+52         	by sort  ;
+53         run;
+NOTE: PROC SORT data=WORK.PARMS
+
+NOTE: There were 14 observations read from the data set WORK.PARMS.
+NOTE: The data set WORK.PARMS has 14 observations and 11 variables.
+NOTE: PROC SORT statement used.
+54
+55         ods listing gpath = "./" ;
+56         ods graphics / reset=index imagename = "ProbTestPos_BIG_14Days" imagefmt=pdf ;
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=PDF).
+57         ods graphics on / attrpriority=none border=off ;
+NOTE: ODS Graphics is ON (format=PDF).
+58         Title ;
+59         proc sgplot data = parms ;
+60         	where Days > 0 ;
+61         	styleattrs
+62         				datacontrastcolors = (red blue gray purple)
+63         				datasymbols=( trianglefilled diamondfilled circlefilled starfilled)
+64         				datalinepatterns=( solid solid solid solid)
+65         				datacolors=(red blue gray purple)
+66         				;
+67         	series
+68         			y= estimate
+69         			x= Days
+70         			/ markers group=variant_index name="estimates" datalabel=estimate
+71         			;
+72         		band
+73         			x = Days
+74         			lower=LowerCL
+75         			upper=UpperCL
+76         			/   transparency = 0.9  group=variant_index name="band" ;
+77
+78         	yaxis
+79         			values = (0 to 50 by 10)
+80         			label = "Secondary Attack Rate (%)" ;
+81         	xaxis
+82         			values = (0 to 14 by 1)
+83         			label = "Days since primary case"
+84         			;
+85
+86         	keylegend "estimates" / Title="Variant" location=inside position=bottomright across=1 exclude=("band")  noborder opaque;
+87         run;
+NOTE: PROC SGPLOT data=WORK.PARMS
+
+NOTE: Listing image output written to /tmp/work/r_cb40fe88b964496691ed28542ea8dc1b/ProbTestPos_BIG_14Days.pdf.

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-08T15:45:21.516900Z",
+  "_captured_run_id": "r_2101d560dbe441b99f3690d6610d198c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DATA.PRIMARY_CASES_STAT has 60 observations and 3 variables.",
+    "NOTE: PROC MEANS statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

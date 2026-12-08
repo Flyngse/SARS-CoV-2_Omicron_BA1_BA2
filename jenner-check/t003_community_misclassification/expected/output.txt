@@ -1,0 +1,475 @@
+                                                   The Jenner System               15:45 Tuesday, December 8, 2026     1
+
+                                                  The GENMOD Procedure
+                                                   Model Information              
+
+                                      Item                                   Value
+                                      ------------------  ------------------------
+                                      Data Set            DATA.ANALYSIS_DAILY_MUNI
+                                      Distribution                          Normal
+                                      Link Function                       Identity
+                                      Dependent Variable              same_variant
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                Class Level Information                          
+
+                       Class           Levels  Values                                            
+                       ------------  --------  --------------------------------------------------
+                       house_number        20  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+                       C_KOM                4  101 102 103 104                                   
+
+                                         Criteria For Assessing Goodness Of Fit          
+
+                               Criterion                       DF        Value   Value/DF
+                               ------------------------  --------  -----------  ---------
+                               Deviance                        59  147502.9698  2500.0503
+                               Scaled Deviance                 59      60.0000     1.0169
+                               Pearson Chi-Square              59  147502.9698  2500.0503
+                               Scaled Pearson X2               59      60.0000     1.0169
+                               Log Likelihood                        -319.3541           
+                               Full Log Likelihood                   -319.3541           
+                               AIC (smaller is better)                642.7082           
+                               AICC (smaller is better)               642.9187           
+                               BIC (smaller is better)                646.8969           
+
+                                            Lagrange Multiplier Statistics  
+
+                                           Parameter  Chi-Square  Pr > ChiSq
+                                           ---------  ----------  ----------
+                                           Intercept      7.1345      0.0076
+
+                                                 GEE Model Information                 
+
+                                 Item                                             Value
+                                 ----------------------------  ------------------------
+                                 Correlation Structure                      Independent
+                                 Subject Effect                house_number (20 levels)
+                                 Number of Clusters                                  20
+                                 Correlation Matrix Dimension                         3
+                                 Maximum Cluster Size                                 3
+                                 Minimum Cluster Size                                 3
+
+                                                    GEE Fit Criteria 
+
+                                                   Item         Value
+                                                   --------  --------
+                                                   QIC        59.2548
+                                                   QICu       61.0000
+
+                                          Analysis Of GEE Parameter Estimates                             
+                                          Empirical Standard Error Estimates                              
+
+             Parameter            Estimate  Standard Error  Lower 95% CL  Upper 95% CL         Z  Pr > |Z|
+             ---------  --------  --------  --------------  ------------  ------------  --------  --------
+             count                  7.7453          0.2751        7.2062        8.2844     28.16    <.0001
+
+                                                   The Jenner System               15:45 Tuesday, December 8, 2026     2
+
+
+
+--------------------------------------- BY group: VARIANT_INDEX=Omicron - BA.1 ---------------------------------------
+                                                  The GENMOD Procedure
+                                                   Model Information              
+
+                                      Item                                   Value
+                                      ------------------  ------------------------
+                                      Data Set            DATA.ANALYSIS_DAILY_MUNI
+                                      Distribution                          Normal
+                                      Link Function                       Identity
+                                      Dependent Variable              same_variant
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                Class Level Information             
+
+                                   Class           Levels  Values                   
+                                   ------------  --------  -------------------------
+                                   house_number        10  2 4 6 8 10 12 14 16 18 20
+                                   C_KOM                2  101 103                  
+
+                                        Criteria For Assessing Goodness Of Fit          
+
+                               Criterion                       DF       Value   Value/DF
+                               ------------------------  --------  ----------  ---------
+                               Deviance                        29  68516.8335  2362.6494
+                               Scaled Deviance                 29     30.0000     1.0345
+                               Pearson Chi-Square              29  68516.8335  2362.6494
+                               Scaled Pearson X2               29     30.0000     1.0345
+                               Log Likelihood                       -158.5727           
+                               Full Log Likelihood                  -158.5727           
+                               AIC (smaller is better)               321.1454           
+                               AICC (smaller is better)              321.5899           
+                               BIC (smaller is better)               323.9478           
+
+                                            Lagrange Multiplier Statistics  
+
+                                           Parameter  Chi-Square  Pr > ChiSq
+                                           ---------  ----------  ----------
+                                           Intercept      1.3451      0.2461
+
+                                                 GEE Model Information                 
+
+                                 Item                                             Value
+                                 ----------------------------  ------------------------
+                                 Correlation Structure                      Independent
+                                 Subject Effect                house_number (10 levels)
+                                 Number of Clusters                                  10
+                                 Correlation Matrix Dimension                         3
+                                 Maximum Cluster Size                                 3
+                                 Minimum Cluster Size                                 3
+
+                                                    GEE Fit Criteria 
+
+                                                   Item         Value
+                                                   --------  --------
+                                                   QIC        29.3108
+                                                   QICu       31.0000
+
+                                          Analysis Of GEE Parameter Estimates                             
+                                          Empirical Standard Error Estimates                              
+
+             Parameter            Estimate  Standard Error  Lower 95% CL  Upper 95% CL         Z  Pr > |Z|
+             ---------  --------  --------  --------------  ------------  ------------  --------  --------
+             count                  7.7343          0.4087        6.9332        8.5354     18.92    <.0001
+
+
+--------------------------------------- BY group: VARIANT_INDEX=Omicron - BA.2 ---------------------------------------
+                                                  The GENMOD Procedure
+                                                   Model Information              
+
+                                      Item                                   Value
+                                      ------------------  ------------------------
+                                      Data Set            DATA.ANALYSIS_DAILY_MUNI
+                                      Distribution                          Normal
+                                      Link Function                       Identity
+                                      Dependent Variable              same_variant
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                Class Level Information             
+
+                                    Class           Levels  Values                  
+                                    ------------  --------  ------------------------
+                                    house_number        10  1 3 5 7 9 11 13 15 17 19
+                                    C_KOM                2  102 104                 
+
+                                        Criteria For Assessing Goodness Of Fit          
+
+                               Criterion                       DF       Value   Value/DF
+                               ------------------------  --------  ----------  ---------
+                               Deviance                        29  78985.5793  2723.6407
+                               Scaled Deviance                 29     30.0000     1.0345
+                               Pearson Chi-Square              29  78985.5793  2723.6407
+                               Scaled Pearson X2               29     30.0000     1.0345
+                               Log Likelihood                       -160.7055           
+                               Full Log Likelihood                  -160.7055           
+                               AIC (smaller is better)               325.4110           
+                               AICC (smaller is better)              325.8555           
+                               BIC (smaller is better)               328.2134           
+
+                                            Lagrange Multiplier Statistics  
+
+                                           Parameter  Chi-Square  Pr > ChiSq
+                                           ---------  ----------  ----------
+                                           Intercept      7.6665      0.0056
+
+                                                 GEE Model Information                 
+
+                                 Item                                             Value
+                                 ----------------------------  ------------------------
+                                 Correlation Structure                      Independent
+                                 Subject Effect                house_number (10 levels)
+                                 Number of Clusters                                  10
+                                 Correlation Matrix Dimension                         3
+                                 Maximum Cluster Size                                 3
+                                 Minimum Cluster Size                                 3
+
+                                                    GEE Fit Criteria 
+
+                                                   Item         Value
+                                                   --------  --------
+                                                   QIC        29.1946
+                                                   QICu       31.0000
+
+                                          Analysis Of GEE Parameter Estimates                             
+                                          Empirical Standard Error Estimates                              
+
+             Parameter            Estimate  Standard Error  Lower 95% CL  Upper 95% CL         Z  Pr > |Z|
+             ---------  --------  --------  --------------  ------------  ------------  --------  --------
+             count                  7.7573          0.3630        7.0459        8.4688     21.37    <.0001
+
+                                                   The Jenner System               15:45 Tuesday, December 8, 2026     3
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information              
+
+                                      Item                                   Value
+                                      ------------------  ------------------------
+                                      Data Set            DATA.ANALYSIS_DAILY_MUNI
+                                      Distribution                          Normal
+                                      Link Function                       Identity
+                                      Dependent Variable              same_variant
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                Class Level Information             
+
+                                   Class           Levels  Values                   
+                                   ------------  --------  -------------------------
+                                   house_number        10  2 4 6 8 10 12 14 16 18 20
+                                   C_KOM                2  101 103                  
+
+                                        Criteria For Assessing Goodness Of Fit          
+
+                               Criterion                       DF       Value   Value/DF
+                               ------------------------  --------  ----------  ---------
+                               Deviance                        29  68516.8335  2362.6494
+                               Scaled Deviance                 29     30.0000     1.0345
+                               Pearson Chi-Square              29  68516.8335  2362.6494
+                               Scaled Pearson X2               29     30.0000     1.0345
+                               Log Likelihood                       -158.5727           
+                               Full Log Likelihood                  -158.5727           
+                               AIC (smaller is better)               321.1454           
+                               AICC (smaller is better)              321.5899           
+                               BIC (smaller is better)               323.9478           
+
+                                            Lagrange Multiplier Statistics  
+
+                                           Parameter  Chi-Square  Pr > ChiSq
+                                           ---------  ----------  ----------
+                                           Intercept      1.3451      0.2461
+
+                                                 GEE Model Information                 
+
+                                 Item                                             Value
+                                 ----------------------------  ------------------------
+                                 Correlation Structure                      Independent
+                                 Subject Effect                house_number (10 levels)
+                                 Number of Clusters                                  10
+                                 Correlation Matrix Dimension                         3
+                                 Maximum Cluster Size                                 3
+                                 Minimum Cluster Size                                 3
+
+                                                    GEE Fit Criteria 
+
+                                                   Item         Value
+                                                   --------  --------
+                                                   QIC        29.3108
+                                                   QICu       31.0000
+
+                                          Analysis Of GEE Parameter Estimates                             
+                                          Empirical Standard Error Estimates                              
+
+             Parameter            Estimate  Standard Error  Lower 95% CL  Upper 95% CL         Z  Pr > |Z|
+             ---------  --------  --------  --------------  ------------  ------------  --------  --------
+             count                  7.7343          0.4087        6.9332        8.5354     18.92    <.0001
+
+                                                   The Jenner System               15:45 Tuesday, December 8, 2026     4
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information              
+
+                                      Item                                   Value
+                                      ------------------  ------------------------
+                                      Data Set            DATA.ANALYSIS_DAILY_MUNI
+                                      Distribution                          Normal
+                                      Link Function                       Identity
+                                      Dependent Variable              same_variant
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                Class Level Information             
+
+                                    Class           Levels  Values                  
+                                    ------------  --------  ------------------------
+                                    house_number        10  1 3 5 7 9 11 13 15 17 19
+                                    C_KOM                2  102 104                 
+
+                                        Criteria For Assessing Goodness Of Fit          
+
+                               Criterion                       DF       Value   Value/DF
+                               ------------------------  --------  ----------  ---------
+                               Deviance                        29  78985.5793  2723.6407
+                               Scaled Deviance                 29     30.0000     1.0345
+                               Pearson Chi-Square              29  78985.5793  2723.6407
+                               Scaled Pearson X2               29     30.0000     1.0345
+                               Log Likelihood                       -160.7055           
+                               Full Log Likelihood                  -160.7055           
+                               AIC (smaller is better)               325.4110           
+                               AICC (smaller is better)              325.8555           
+                               BIC (smaller is better)               328.2134           
+
+                                            Lagrange Multiplier Statistics  
+
+                                           Parameter  Chi-Square  Pr > ChiSq
+                                           ---------  ----------  ----------
+                                           Intercept      7.6665      0.0056
+
+                                                 GEE Model Information                 
+
+                                 Item                                             Value
+                                 ----------------------------  ------------------------
+                                 Correlation Structure                      Independent
+                                 Subject Effect                house_number (10 levels)
+                                 Number of Clusters                                  10
+                                 Correlation Matrix Dimension                         3
+                                 Maximum Cluster Size                                 3
+                                 Minimum Cluster Size                                 3
+
+                                                    GEE Fit Criteria 
+
+                                                   Item         Value
+                                                   --------  --------
+                                                   QIC        29.1946
+                                                   QICu       31.0000
+
+                                          Analysis Of GEE Parameter Estimates                             
+                                          Empirical Standard Error Estimates                              
+
+             Parameter            Estimate  Standard Error  Lower 95% CL  Upper 95% CL         Z  Pr > |Z|
+             ---------  --------  --------  --------------  ------------  ------------  --------  --------
+             count                  7.7573          0.3630        7.0459        8.4688     21.37    <.0001
+
+                                                   The Jenner System               15:45 Tuesday, December 8, 2026     5
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information              
+
+                                      Item                                   Value
+                                      ------------------  ------------------------
+                                      Data Set            DATA.ANALYSIS_DAILY_MUNI
+                                      Distribution                          Normal
+                                      Link Function                       Identity
+                                      Dependent Variable              same_variant
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                Class Level Information             
+
+                                   Class           Levels  Values                   
+                                   ------------  --------  -------------------------
+                                   house_number        10  2 3 6 7 10 11 14 15 18 19
+                                   C_KOM                2  103 104                  
+
+                                        Criteria For Assessing Goodness Of Fit          
+
+                               Criterion                       DF       Value   Value/DF
+                               ------------------------  --------  ----------  ---------
+                               Deviance                        29  77047.0829  2656.7960
+                               Scaled Deviance                 29     30.0000     1.0345
+                               Pearson Chi-Square              29  77047.0829  2656.7960
+                               Scaled Pearson X2               29     30.0000     1.0345
+                               Log Likelihood                       -160.3328           
+                               Full Log Likelihood                  -160.3328           
+                               AIC (smaller is better)               324.6655           
+                               AICC (smaller is better)              325.1100           
+                               BIC (smaller is better)               327.4679           
+
+                                            Lagrange Multiplier Statistics  
+
+                                           Parameter  Chi-Square  Pr > ChiSq
+                                           ---------  ----------  ----------
+                                           Intercept      5.5895      0.0181
+
+                                                 GEE Model Information                 
+
+                                 Item                                             Value
+                                 ----------------------------  ------------------------
+                                 Correlation Structure                      Independent
+                                 Subject Effect                house_number (10 levels)
+                                 Number of Clusters                                  10
+                                 Correlation Matrix Dimension                         3
+                                 Maximum Cluster Size                                 3
+                                 Minimum Cluster Size                                 3
+
+                                                    GEE Fit Criteria 
+
+                                                   Item         Value
+                                                   --------  --------
+                                                   QIC        29.2397
+                                                   QICu       31.0000
+
+                                          Analysis Of GEE Parameter Estimates                             
+                                          Empirical Standard Error Estimates                              
+
+             Parameter            Estimate  Standard Error  Lower 95% CL  Upper 95% CL         Z  Pr > |Z|
+             ---------  --------  --------  --------------  ------------  ------------  --------  --------
+             count                  7.9324          0.4037        7.1412        8.7237     19.65    <.0001
+
+                                                   The Jenner System               15:45 Tuesday, December 8, 2026     6
+
+
+                                                  The GENMOD Procedure
+                                                   Model Information              
+
+                                      Item                                   Value
+                                      ------------------  ------------------------
+                                      Data Set            DATA.ANALYSIS_DAILY_MUNI
+                                      Distribution                          Normal
+                                      Link Function                       Identity
+                                      Dependent Variable              same_variant
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                Class Level Information             
+
+                                    Class           Levels  Values                  
+                                    ------------  --------  ------------------------
+                                    house_number        10  1 4 5 8 9 12 13 16 17 20
+                                    C_KOM                2  101 102                 
+
+                                        Criteria For Assessing Goodness Of Fit          
+
+                               Criterion                       DF       Value   Value/DF
+                               ------------------------  --------  ----------  ---------
+                               Deviance                        29  70328.1596  2425.1090
+                               Scaled Deviance                 29     30.0000     1.0345
+                               Pearson Chi-Square              29  70328.1596  2425.1090
+                               Scaled Pearson X2               29     30.0000     1.0345
+                               Log Likelihood                       -158.9641           
+                               Full Log Likelihood                  -158.9641           
+                               AIC (smaller is better)               321.9282           
+                               AICC (smaller is better)              322.3727           
+                               BIC (smaller is better)               324.7306           
+
+                                            Lagrange Multiplier Statistics  
+
+                                           Parameter  Chi-Square  Pr > ChiSq
+                                           ---------  ----------  ----------
+                                           Intercept      1.8044      0.1792
+
+                                                 GEE Model Information                 
+
+                                 Item                                             Value
+                                 ----------------------------  ------------------------
+                                 Correlation Structure                      Independent
+                                 Subject Effect                house_number (10 levels)
+                                 Number of Clusters                                  10
+                                 Correlation Matrix Dimension                         3
+                                 Maximum Cluster Size                                 3
+                                 Minimum Cluster Size                                 3
+
+                                                    GEE Fit Criteria 
+
+                                                   Item         Value
+                                                   --------  --------
+                                                   QIC        29.2590
+                                                   QICu       31.0000
+
+                                          Analysis Of GEE Parameter Estimates                             
+                                          Empirical Standard Error Estimates                              
+
+             Parameter            Estimate  Standard Error  Lower 95% CL  Upper 95% CL         Z  Pr > |Z|
+             ---------  --------  --------  --------------  ------------  ------------  --------  --------
+             count                  7.5831          0.3732        6.8516        8.3146     20.32    <.0001

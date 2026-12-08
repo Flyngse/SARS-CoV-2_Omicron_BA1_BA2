@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ct_value_primary_cases",
+  "source_file": "Analysis_Revision1/Primary Case Ct Value.sas",
+  "source_blob_sha": "f3c1994c1be68a10a3438ae6cd07e4e5420a7ca1",
+  "source_commit": "1567805775ba7df672fa05407dc632e6c8b20a64",
+  "notes": "Ct value summary of primary cases (PROC MEANS by vaccination status and variant); mock Primary_cases_stat; Windows output paths pointed at the current folder"
+}

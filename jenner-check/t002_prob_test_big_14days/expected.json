@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-08T15:45:21.519207Z",
+  "_captured_run_id": "r_cb40fe88b964496691ed28542ea8dc1b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DATA.ANALYSIS_DAILY_BIG has 84 observations and 4 variables.",
+    "NOTE: PROC GENMOD data=DATA.ANALYSIS_DAILY_BIG",
+    "NOTE: Algorithm converged.",
+    "NOTE: The data set WORK.PARMS has 14 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
